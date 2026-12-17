@@ -41,3 +41,9 @@ overlay\bin\Release\net8.0-windows\ChromeTabInserter.exe
 启动后程序会常驻在 Windows **系统托盘**（蓝色 `+` 图标）：
 - 引导线为**蓝色**表示扩展已连接，**琥珀色**表示尚未连接扩展
 - 右键托盘图标可**暂停/启用**、**立即刷新标签栏缓存**或**退出**
+
+---
+
+## 许可证
+
+本项目基于 [MIT License](LICENSE) 开源。
