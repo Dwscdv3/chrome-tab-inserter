@@ -1,0 +1,62 @@
+<Window x:Class="ChromeTabInserter.OverlayWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="{x:Null}"
+        Topmost="True"
+        ShowInTaskbar="False"
+        ShowActivated="False"
+        ResizeMode="NoResize"
+        SnapsToDevicePixels="False"
+        UseLayoutRounding="False">
+    <Canvas x:Name="RootCanvas" Background="{x:Null}" ClipToBounds="False">
+        <!-- Soft outer glow behind the guide line -->
+        <Line x:Name="GuideLineGlow"
+              Stroke="#554C8DF6"
+              StrokeThickness="5"
+              StrokeStartLineCap="Round"
+              StrokeEndLineCap="Round"
+              IsHitTestVisible="False" />
+
+        <!-- Crisp primary guide line -->
+        <Line x:Name="GuideLine"
+              Stroke="#66A6FF"
+              StrokeThickness="2"
+              StrokeStartLineCap="Round"
+              StrokeEndLineCap="Round"
+              IsHitTestVisible="False" />
+
+        <!-- Small anchor dot at the inner end of the guide line -->
+        <Ellipse x:Name="AnchorDot"
+                 Width="5"
+                 Height="5"
+                 Fill="#8AB4F8"
+                 IsHitTestVisible="False" />
+
+        <!-- Insert New Tab (+) circular button -->
+        <Border x:Name="InsertButton"
+                Width="24"
+                Height="24"
+                CornerRadius="12"
+                Background="#EE202124"
+                BorderBrush="#8AB4F8"
+                BorderThickness="1.5"
+                Cursor="Hand"
+                RenderTransformOrigin="0.5,0.5"
+                MouseEnter="InsertButton_MouseEnter"
+                MouseLeave="InsertButton_MouseLeave"
+                PreviewMouseDown="InsertButton_PreviewMouseDown">
+            <Border.RenderTransform>
+                <ScaleTransform x:Name="ButtonScale" ScaleX="1" ScaleY="1" />
+            </Border.RenderTransform>
+            <Border.Effect>
+                <DropShadowEffect Color="#000000" BlurRadius="8" ShadowDepth="1" Opacity="0.55" />
+            </Border.Effect>
+            <Canvas Width="12" Height="12" IsHitTestVisible="False">
+                <Line X1="6" Y1="2" X2="6" Y2="10" Stroke="#F1F3F4" StrokeThickness="1.8" StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
+                <Line X1="2" Y1="6" X2="10" Y2="6" Stroke="#F1F3F4" StrokeThickness="1.8" StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
+            </Canvas>
+        </Border>
+    </Canvas>
+</Window>

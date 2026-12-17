@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "Chrome Tab Inserter Bridge",
+  "version": "0.1.0",
+  "description": "Companion bridge for Chrome Tab Inserter overlay: creates tabs at exact index between any two tabs (horizontal & vertical).",
+  "permissions": [
+    "tabs",
+    "tabGroups",
+    "alarms"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  }
+}
